@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>/eleven</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --glow: rgba(255, 255, 255, 0.2);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background-color: #000;
+            color: white;
+            font-family: 'Orbitron', sans-serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Top Left Logo */
+        .logo {
+            position: fixed;
+            top: 30px;
+            left: 30px;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            z-index: 100;
+        }
+
+        /* Container Transitions */
+        .page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .active { display: flex; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* The Translucent Book */
+        .book {
+            width: 180px;
+            height: 240px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 4px 15px 15px 4px;
+            cursor: pointer;
+            box-shadow: -10px 10px 30px rgba(0,0,0,0.5);
+            transition: 0.5s;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .book:hover {
+            transform: rotateY(-20deg) scale(1.05);
+            border-color: #fff;
+            box-shadow: 10px 10px 40px rgba(255,255,255,0.1);
+        }
+
+        /* Login Form */
+        .login-box {
+            background: rgba(20, 20, 20, 0.8);
+            padding: 40px;
+            border: 1px solid #333;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        input {
+            display: block;
+            width: 250px;
+            padding: 12px;
+            margin: 15px 0;
+            background: #111;
+            border: 1px solid #444;
+            color: white;
+            font-family: inherit;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* 3D Box Animation */
+        .scene {
+            width: 200px;
+            height: 200px;
+            perspective: 600px;
+            cursor: pointer;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 10s infinite linear;
+        }
+
+        @keyframes rotateCube {
+            from { transform: rotateX(0deg) rotateY(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg); }
+        }
+
+        .face {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            text-align: center;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .front  { transform: translateZ(100px); }
+        .back   { transform: rotateY(180deg) translateZ(100px); }
+        .right  { transform: rotateY(90deg) translateZ(100px); }
+        .left   { transform: rotateY(-90deg) translateZ(100px); }
+        .top    { transform: rotateX(90deg) translateZ(100px); }
+        .bottom { transform: rotateX(-90deg) translateZ(100px); }
+
+    </style>
+</head>
+<body>
+
+    <div class="logo">/ELEVEN</div>
+
+    <div id="page1" class="page active">
+        <div class="book" onclick="showLogin()">
+            <span>ENTER</span>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="login-box">
+            <h2>SIGN IN</h2>
+            <input type="email" id="email" placeholder="Email Address">
+            <input type="password" id="pass" placeholder="Password">
+            <button onclick="doLogin()">PROCEED</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="scene" onclick="window.location.href='https://discord.gg/V3EscpVr'">
+            <div class="cube">
+                <div class="face front">JOIN THE COMMUNITY</div>
+                <div class="face back">JOIN THE COMMUNITY</div>
+                <div class="face right">JOIN THE COMMUNITY</div>
+                <div class="face left">JOIN THE COMMUNITY</div>
+                <div class="face top">/ELEVEN</div>
+                <div class="face bottom">/ELEVEN</div>
+            </div>
+        </div>
+        <p style="margin-top: 40px; letter-spacing: 2px;">CLICK CUBE TO ENTER DISCORD</p>
+    </div>
+
+    <script>
+        function showLogin() {
+            document.getElementById('page1').classList.remove('active');
+            document.getElementById('page2').classList.add('active');
+        }
+
+        function doLogin() {
+            const email = document.getElementById('email').value;
+            const pass = document.getElementById('pass').value;
+            
+            if(email && pass) {
+                document.getElementById('page2').classList.remove('active');
+                document.getElementById('page3').classList.add('active');
+            } else {
+                alert("Please enter credentials");
+            }
+        }
+    </script>
+</body>
+</html>
